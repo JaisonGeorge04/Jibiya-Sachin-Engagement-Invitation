@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engagement Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- FRONT PAGE -->
+<section class="front-page" id="frontPage">
+
+    <div class="gold-frame"></div>
+
+    <div class="front-content">
+
+        <p class="blessing fade">With the Grace of God</p>
+
+        <h1 class="couple-names">
+            <span class="fade delay1">Jibiya</span>
+            <span class="amp fade delay2">&</span>
+            <span class="fade delay3">Sachin</span>
+        </h1>
+
+        <div class="divider"></div>
+
+        <p class="invite-title fade delay4">Engagement Invitation</p>
+        <p class="save-date fade delay5">
+    SAVE THE DATE
+        </p>
+
+<p class="event-date fade delay5">
+    08 April 2026
+</p>
+
+
+    <div class="couple-animation" onclick="startCoupleAnimation()">
+        
+
+    <img src="bride.png" class="bride" id="bride">
+    <img src="groom.png" class="groom" id="groom">
+
+    <div class="heart-wrapper" onclick="startCoupleAnimation()">
+    <div class="heart-shape"></div>
+    <div class="heart-text">
+        Tap Into<br> Our Day
+    </div>
+</div>
+
+    
+    <div class="sparkles" id="sparkles"></div>
+
+     <p class="tap-text"></p>
+
+</div>
+
+
+    </div>
+</section>
+
+
+<!-- DETAILS PAGE -->
+<section class="details-page" id="detailsPage">
+
+    <div class="details-card">
+
+    <h2 class="section-title reveal">Bride</h2>
+    <p class="name reveal">Jibiya Babu</p>
+    <p class="reveal">D/o Mr.Babu Thomas & Mrs.Liji Babu</p>
+    <p class="reveal">Vallikunnumodiyil, Kaipuzha North P O, Kulanada</p>
+
+    <div class="section-divider reveal"></div>
+
+    <h2 class="section-title reveal">Groom</h2>
+    <p class="name reveal">Sachin Ben Mathew</p>
+    <p class="reveal">S/O Mr.Binu Mathew Benjamin & Mrs.Sajani Mary Varghese</p>
+    <p class="reveal">Alummoottil Mattom North Thattarambalam P O, Mavelikara</p>
+
+    <div class="section-divider reveal"></div>
+
+    <h2 class="ceremony-title reveal">Engagement Ceremony</h2>
+    <p class="reveal">Date – 08 April 2026</p>
+    <p class="reveal">Time – 11:30 AM</p>
+    <p class="reveal">Venue - St Mary's Malankara Catholic Church, Ullannoor</p>
+
+    <a href="https://maps.app.goo.gl/3U1yGgGL8bQdHnPz6"
+       target="_blank"
+       class="location-btn reveal">
+        View Location
+    </a>
+
+    <button class="back-btn reveal" onclick="goBack()">Back</button>
+
+    </div>
+
+</section>
+
+<!-- Bell Sound Effect -->
+ <audio id="bellSound">
+    <source src="bell.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="Song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC CONTROL BUTTON -->
+
+<script>
+
+function startCoupleAnimation() {
+
+    var container = document.querySelector(".couple-animation");
+    var heart = document.querySelector(".heart-wrapper");
+    var sparkles = document.getElementById("sparkles");
+    var bell = document.getElementById("bellSound");
+
+    if (container.classList.contains("active")) return;
+
+    // 🔔 Play bell sound
+    if (bell) bell.play();
+
+    // ✨ Sparkle burst (only if sparkles container exists)
+    if (sparkles) {
+        for (let i = 0; i < 15; i++) {
+            let sparkle = document.createElement("div");
+            sparkle.classList.add("sparkle");
+
+            let x = (Math.random() - 0.5) * 200 + "px";
+            let y = (Math.random() - 0.5) * 200 + "px";
+
+            sparkle.style.setProperty("--x", x);
+            sparkle.style.setProperty("--y", y);
+
+            sparkles.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+    }
+
+    // Move couple
+    container.classList.add("active");
+
+    // Hide heart smoothly
+    if (heart) {
+        setTimeout(function() {
+            heart.classList.add("hide");
+        }, 400);
+    }
+
+    // Open details page
+    setTimeout(function() {
+        openDetails();
+    }, 2500);
+}
+
+
+
+// ✅ ONLY ONE openDetails function
+function openDetails() {
+
+    var front = document.getElementById("frontPage");
+    var details = document.getElementById("detailsPage");
+
+    front.style.display = "none";
+    details.style.display = "flex";
+
+    var elements = document.querySelectorAll(".reveal");
+
+    elements.forEach(function(el) {
+        el.classList.remove("show");
+    });
+
+    elements.forEach(function(el, index) {
+        setTimeout(function() {
+            el.classList.add("show");
+        }, index * 250);
+    });
+}
+
+
+function goBack() {
+    document.getElementById("detailsPage").style.display = "none";
+    document.getElementById("frontPage").style.display = "flex";
+}
+
+
+// 🎵 Music
+var music = document.getElementById("bgMusic");
+music.volume = 1.0;
+
+var musicStarted = false;
+
+function startMusic() {
+    if (!musicStarted) {
+        music.play().then(function() {
+            musicStarted = true;
+        }).catch(function(error) {
+            console.log("Autoplay prevented:", error);
+        });
+    }
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("scroll", startMusic);
+document.addEventListener("touchstart", startMusic);
+
+</script>
+
+
+</body>
+</html>
