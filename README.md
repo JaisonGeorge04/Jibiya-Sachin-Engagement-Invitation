@@ -20,3 +20,10 @@ This project allows couples to share their special moment with friends and famil
 📱 Fully responsive design (mobile-friendly)
 
 🔔 Reminder idea (future enhancement)
+
+**🏗️ Tech Stack**
+Frontend: HTML, CSS, JavaScript
+
+Design: Responsive UI with modern styling
+
+Tools: VS Code
